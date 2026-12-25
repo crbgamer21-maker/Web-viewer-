@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title></title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= USER PANEL (DEFAULT) ================= -->
+  <iframe
+    id="user-viewer"
+    title="Live Content"
+    sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads"
+    referrerpolicy="no-referrer"
+    allow="fullscreen"
+  ></iframe>
+
+  <!-- ================= ADMIN PANEL (?admin) ================= -->
+  <div id="admin-app">
+    <!-- Login Screen -->
+    <div id="auth-screen" class="auth-wrap">
+      <h1>Admin Login</h1>
+      <p>Sign in with a verified admin account to manage live content.</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="admin-email">Email</label>
+          <input id="admin-email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="admin-password">Password</label>
+          <input id="admin-password" type="password" autocomplete="current-password" required />
+        </div>
+        <button id="login-btn" class="btn btn-primary btn-full" type="submit">Sign In</button>
+      </form>
+      <div id="auth-msg" class="status-msg"></div>
+    </div>
+
+    <!-- Editor Dashboard -->
+    <div id="dashboard">
+      <header class="topbar">
+        <div class="topbar-left">
+          <strong>Live Viewer Admin</strong>
+          <span id="live-badge" class="badge">Unpublished</span>
+        </div>
+        <div class="topbar-actions">
+          <input id="file-upload" type="file" accept=".html,.htm,text/html" hidden />
+          <button id="upload-btn" class="btn btn-secondary" type="button">Upload HTML</button>
+          <button id="save-draft-btn" class="btn btn-secondary" type="button">Save Draft</button>
+          <button id="publish-btn" class="btn btn-success" type="button">Publish</button>
+          <button id="remove-btn" class="btn btn-danger" type="button">Unpublish</button>
+          <button id="logout-btn" class="btn btn-secondary" type="button">Logout</button>
+        </div>
+      </header>
+
+      <div class="meta-bar">
+        <span id="version-info">Version: —</span>
+        <span id="updated-info">Last updated: —</span>
+        <span id="admin-msg">Ready</span>
+      </div>
+
+      <main class="workspace">
+        <section class="pane">
+          <div class="pane-header">
+            <span>HTML Editor</span>
+            <button id="load-draft-btn" class="btn btn-secondary btn-sm" type="button">Load Draft</button>
+          </div>
+          <textarea id="html-editor" spellcheck="false" placeholder="Paste or upload full HTML code here..."></textarea>
+        </section>
+
+        <section class="pane">
+          <div class="pane-header">
+            <span>Live Preview</span>
+            <button id="refresh-preview-btn" class="btn btn-secondary btn-sm" type="button">Refresh Preview</button>
+          </div>
+          <iframe
+            id="preview-frame"
+            title="Admin Preview"
+            sandbox="allow-scripts allow-forms allow-popups allow-modals"
+            referrerpolicy="no-referrer"
+          ></iframe>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
